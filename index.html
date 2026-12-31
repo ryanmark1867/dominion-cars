@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dominion Cars: look for the 2</title>
+<meta name="description" content="A VIN that starts with 2 means the vehicle was built in Canada. Check a VIN, see what is built here, and learn what to ask at the dealership.">
+<meta property="og:title" content="Dominion Cars: look for the 2">
+<meta property="og:description" content="A VIN that starts with 2 means the vehicle was built in Canada. Check a VIN, see what is built here, and learn what to ask at the dealership.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ryanmark1867.github.io/dominion-cars/index.html">
+<meta property="og:image" content="https://ryanmark1867.github.io/dominion-cars/media/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="34" height="40">Dominion Cars</a>
+<nav aria-label="Main"><a href="index.html#cars-h">Canadian-built cars</a><a href="why.html">Why it matters</a><a href="faq.html">FAQ</a><a href="media.html">Media kit</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
+<div class="sign"><img src="img/logo.svg" alt="" width="170" height="200"><div><h1>Look for the 2</h1><p>If the VIN starts with 2, the vehicle was built in Canada. Buy that one whenever you can. If nothing built here fits, choose one that wasn’t built in the United States.</p></div></div>
+<div class="plate"><label for="vin">Where was it built? Check the VIN</label>
+<div class="row"><input id="vin" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 characters" aria-describedby="verdict"></div>
+<div class="chips"><span>Or try a first character:</span><button type="button" data-vin="2">2</button><button type="button" data-vin="1">1</button><button type="button" data-vin="3">3</button><button type="button" data-vin="J">J</button></div>
+<div id="verdict" role="status"></div></div>
+</div></div>
+
+<section class="band"><div class="in"><h2>The first character tells you</h2>
+<div class="lanes"><div class="lane l1"><strong>2</strong><h3>Built in Canada</h3><p>Your first choice, new or used.</p></div>
+<div class="lane l2"><strong>3 J K…</strong><h3>Built somewhere else</h3><p>Your backup when no Canadian-built vehicle fits. 3 is Mexico, J is Japan, KL to KR is South Korea, W is Germany and L is China.</p></div>
+<div class="lane l3"><strong>1 4 5</strong><h3>Built in the U.S.</h3><p>Walk away. A few U.S. vehicles, including some Teslas, start with 7 instead.</p></div></div>
+<div class="cols"><div><h3>Where to find the VIN</h3><p>Look through the windshield at the base of the driver’s side, or on the label inside the driver’s door frame. It is also on the bill of sale, registration and insurance slip. Online listings often show it.</p></div>
+<div><h3>Why not go by the badge?</h3><p>Brands build the same model in several countries. A Honda Civic sedan can be from Alliston while the hatchback beside it is from Indiana. The VIN belongs to the exact vehicle in front of you.</p></div>
+<div><h3>Want a second opinion?</h3><p>The free <a href="https://vpic.nhtsa.dot.gov/decoder/">U.S. government VIN decoder</a> usually names the assembly plant for vehicles sold in North America. AutoTrader also has a <a href="https://www.autotrader.ca/editorial/car-buying-tips/how-can-you-tell-if-a-car-is-made-in-canada/">plain guide to VINs</a>.</p></div></div>
+</div></section>
+
+<section class="band snow"><div class="in"><h2 id="cars-h">What’s built in Canada now</h2>
+<p class="lead">Start here, then follow the links for prices, specifications and reviews. These are 2026 models. Check the VIN on 2027s, because plants change.</p>
+<div class="chips" role="group" aria-label="Filter vehicles"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="suv" aria-pressed="false">SUVs</button><button type="button" data-f="car" aria-pressed="false">Cars</button><button type="button" data-f="van" aria-pressed="false">Minivans</button><button type="button" data-f="truck" aria-pressed="false">Pickups</button><button type="button" data-f="hybrid" aria-pressed="false">Hybrids</button><button type="button" data-f="electric" aria-pressed="false">Electric</button><span id="count" role="status"></span></div>
+<ul class="cars" id="cars"></ul>
+<noscript><p>This list needs JavaScript. The Automobile Protection Association keeps a similar one, linked below.</p></noscript>
+<p class="src" style="margin-top:34px">List based on the <a href="https://www.apa.ca/en/made-in-canada-a-tariff-update/">Automobile Protection Association</a> and <a href="https://emptytank.ca/2026/09/17/these-vehicles-are-made-in-canada-in-2026/">Empty Tank</a>. Drawings show the type of vehicle, not the exact model. Before you buy, also check <a href="https://recalls-rappels.canada.ca/en">recalls</a> and <a href="https://fcr-ccc.nrcan-rncan.gc.ca/en">fuel consumption</a>.</p>
+</div></section>
+
+<section class="band green"><div class="in"><h2>What you can do</h2>
+<ol class="steps"><li><h3>Start with the 2s</h3><p>Shortlist vehicles built in Canada first. SUVs, sedans, minivans and pickups are all covered.</p></li>
+<li><h3>Ask before you test drive</h3><p>Ask where this exact car was built, not where the brand is from. Then read the VIN yourself.</p></li>
+<li><h3>Put it in writing</h3><p>If you’re ordering, have the dealer write the country of assembly into the agreement. Check the VIN before you take delivery.</p></li>
+<li><h3>Walk away from 1, 4 and 5</h3><p>Tell the dealer why you’re leaving. Dealers and automakers notice lost sales.</p></li></ol>
+<div class="ask"><h3>Questions to take to the dealership</h3><ul><li>Can I see the VIN for this vehicle?</li><li>Which plant built it?</li><li>Do you have this model with a VIN that starts with 2, or can you locate one?</li><li>If I order, can you confirm the assembly plant in writing?</li><li>If you have nothing built in Canada, what do you have that wasn’t built in the U.S.?</li></ul></div>
+</div></section>
+
+<section class="band"><div class="in split"><h2>Your choice carries weight</h2><div><p class="lead" style="margin-top:0">Canadians bought 1,958,582 new vehicles in 2025, worth about $109 billion.</p><p>The U.S. government has said it doesn’t want cars from Canada, and has put tariffs on them to make the point. We can’t vote on that. We can decide where our own money goes.</p><p><a class="btn" href="why.html">Read why it matters</a></p><p class="src">Source: <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/260316/dq260316c-eng.htm">Statistics Canada</a></p></div></div></section>
+</main>
+<footer class="band"><div class="in">
+<div><p><strong>Dominion Cars</strong> is an independent consumer campaign. It is not affiliated with any government, automaker or dealer.</p></div>
+<div><p>Facts checked December 31, 2026. Plants and tariffs change, so the VIN on the car always beats any list, including ours. <a href="https://github.com/ryanmark1867/dominion-cars/blob/main/docs/SOURCES.md">See every source</a> or <a href="https://github.com/ryanmark1867/dominion-cars/issues">report an error</a>.</p></div>
+</div></footer>
+<script src="js/art.js"></script><script src="js/data.js"></script><script src="js/vin.js"></script><script src="js/scene.js"></script><script src="js/home.js"></script>
+</body></html>

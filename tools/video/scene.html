@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Overpass+Mono:wght@700&display=block">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:Overpass,Arial,sans-serif;color:#fff;width:100vw;height:100vh;--u:min(1vw,.62vh)}
+body.wide{--u:.62vw}
+#bg,#next{position:absolute;inset:0}
+.green{background:#006747}.stop{background:#c3202f}.line{background:#ffc629;color:#17201d}.road{background:#23292c}
+#mark{position:absolute;top:calc(var(--u)*7);left:0;right:0;display:flex;gap:calc(var(--u)*2);justify-content:center;align-items:center;font-weight:800;font-size:calc(var(--u)*4.6)}#mark img{height:calc(var(--u)*8)}
+#stage{position:absolute;inset:0 0 13% 0;padding:calc(var(--u)*17) calc(var(--u)*6) calc(var(--u)*4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*7);text-align:center}
+.wide #stage{padding-top:calc(var(--u)*13);gap:calc(var(--u)*4)}
+#say{font-weight:800;font-size:calc(var(--u)*8.2);line-height:1.1;max-width:calc(var(--u)*86);text-wrap:balance}
+.wide #say{font-size:calc(var(--u)*6);max-width:calc(var(--u)*120)}
+#vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
+.plate{background:linear-gradient(#f3f5f5,#c3cbcc);color:#17201d;border-radius:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*5);box-shadow:inset 0 3px 0 #fff,0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.35);display:flex;align-items:center;gap:calc(var(--u)*3);font:700 calc(var(--u)*7) "Overpass Mono",monospace;letter-spacing:.04em}
+.plate b{font-size:calc(var(--u)*30);line-height:1;color:#006747;display:inline-block;min-width:.62em}
+.wide .plate b{font-size:calc(var(--u)*22)}
+.stop .plate b{color:#c3202f}.line .plate b{color:#17201d}.plate span{opacity:.45}
+.stat{font-weight:800;font-size:calc(var(--u)*18);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.q{font-weight:800;font-size:calc(var(--u)*10);line-height:1.08;max-width:calc(var(--u)*86)}.wide .q{font-size:calc(var(--u)*7);max-width:calc(var(--u)*110)}.by{font-size:calc(var(--u)*4);font-weight:600}
+.cars{display:flex;flex-direction:column;gap:calc(var(--u)*2)}.wide .cars{flex-direction:row;gap:calc(var(--u)*4)}
+.cars div{font-weight:700;font-size:calc(var(--u)*4.6)}.cars svg{display:block;width:calc(var(--u)*62)}.wide .cars svg{width:calc(var(--u)*44)}.cars.n3 svg{width:calc(var(--u)*50)}.wide .cars.n3 svg{width:calc(var(--u)*42)}
+.logo{height:calc(var(--u)*56)}.wide .logo{height:calc(var(--u)*36)}
+#road{position:absolute;left:0;right:0;bottom:0;height:13%;background:#363e42;border-top:calc(var(--u)*.7) solid #eef2ef;overflow:hidden}
+#dash{position:absolute;top:58%;left:-50%;width:250%;height:9%;background:repeating-linear-gradient(90deg,#ffc629 0 calc(var(--u)*12),transparent 0 calc(var(--u)*20))}
+#drv{position:absolute;bottom:8%;width:calc(var(--u)*34)}.wide #drv{bottom:5%;width:calc(var(--u)*27)}
+</style></head><body><div id="bg"></div><div id="next"></div><div id="mark"><img src="../../img/logo.svg">Dominion Cars</div><div id="stage"><div id="vis"></div><div id="say"></div></div><div id="road"><div id="dash"></div></div><div id="drv"></div>
+<script src="../../js/art.js"></script><script>
+const $=s=>document.querySelector(s),ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;let beats=[],cur=-1;
+function visual(b){
+  if(b.plate)return `<div class="plate"><b id="dig"></b><span>${innerWidth>innerHeight?'HGFE2F5•••••••••':'HGFE2F5••'}</span></div>`;
+  if(b.stat)return `<div class="stat">${b.stat}</div>`;
+  if(b.quote)return `<div class="q">${b.quote}</div><div class="by">${b.by}</div>`;
+  if(b.cars)return `<div class="cars n${b.cars.length}">${b.cars.map(c=>`<div>${carSVG(c[0],c[1])}${c[2]}</div>`).join('')}</div>`;
+  if(b.end)return '<img class="logo" src="../../img/logo.svg">';
+  if(b.windshield)return `<svg viewBox="0 0 600 380" style="width:calc(var(--u)*${innerWidth>innerHeight?60:84})"><path d="M40 380 L52 250 Q58 214 100 206 L160 60 Q172 26 214 24 H386 Q428 26 440 60 L500 206 Q542 214 548 250 L560 380Z" fill="#b8322c"/><path d="M132 206 L182 74 Q188 52 214 50 H386 Q412 52 418 74 L468 206Z" fill="#bfe0e6"/><path d="M132 206 L182 74 Q188 52 214 50 H270 L210 206Z" fill="#fff" opacity=".35"/><path d="M118 206 H482 V222 H118Z" fill="#17201d"/><path d="M52 270 Q300 220 548 270" stroke="#7d1f1b" stroke-width="5" fill="none"/><rect x="74" y="292" width="92" height="40" rx="18" fill="#fff8dc"/><rect x="434" y="292" width="92" height="40" rx="18" fill="#fff8dc"/><rect x="200" y="298" width="200" height="60" rx="12" fill="#17201d"/><rect x="368" y="184" width="82" height="20" rx="4" fill="#fff"/><text x="409" y="200" font-size="15" font-weight="700" text-anchor="middle" font-family="Overpass Mono" fill="#17201d">2HGFE2F5</text><circle id="ring" cx="409" cy="194" r="54" fill="none" stroke="#ffc629" stroke-width="9"/></svg>`;
+  return ''}
+function setup(d){beats=d.beats;document.body.classList.toggle('wide',innerWidth>innerHeight*1.2);$('#drv').innerHTML=carSVG(d.car||'suv',d.color||'#ffc629');if(d.still){$('#drv').style.display='none'}}
+function seek(t){
+  let i=beats.length-1;while(i>0&&t<beats[i].at)i--;const b=beats[i],p=t-b.at,prev=beats[Math.max(0,i-1)];
+  if(i!==cur){cur=i;$('#vis').innerHTML=visual(b);$('#say').textContent=(b.text??b.say).replace('CR-V','CR\u2011V');$('#stage').className=b.bg;$('#stage').style.background='none';$('#bg').className=prev.bg;$('#next').className=b.bg;$('#mark').style.visibility=b.end?'hidden':'visible'}
+  const e=i?ease(p/.4):1;$('#next').style.clipPath=`inset(${(1-e)*100}% 0 0 0)`;
+  $('#mark').style.color=b.bg==='line'&&e>.9?'#17201d':'#fff';
+  const f=i?ease((p-.12)/.4):1;$('#vis').style.cssText=`opacity:${f};transform:translateY(${(1-f)*6}vh)`;
+  const g=i?ease((p-.25)/.4):1;$('#say').style.cssText=`opacity:${g};transform:translateY(${(1-g)*4}vh)`;
+  const dig=$('#dig');if(dig){const n=b.plate.length,k=Math.min(n-1,Math.floor(p/(b.len/n)));dig.textContent=b.plate[k];const q=p-k*b.len/n;dig.style.transform=`translateY(9%) scale(${1+.25*(1-ease(q/.3))})`}
+  const ring=$('#ring');if(ring)ring.setAttribute('r',50+5*Math.sin(p*6));
+  const total=beats.at(-1).at+beats.at(-1).len,W=innerWidth,w=$('#drv').offsetWidth;
+  $('#drv').style.left=(-w+(W+w)*(t/total))+'px';$('#dash').style.transform=`translateX(${-(t*8%20)}%)`;
+}
+</script></body></html>

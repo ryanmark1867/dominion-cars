@@ -1,0 +1,25 @@
+{
+  "look-for-the-2": {"title": "Look for the 2", "beats": [
+    {"say": "Where was this car really built? Check the VIN.", "bg": "green", "plate": "?"},
+    {"say": "It's at the base of the windshield, on the driver's side.", "bg": "green", "windshield": true},
+    {"say": "Starts with 2? Built in Canada. That's the one to buy.", "bg": "green", "plate": "2"},
+    {"say": "Starts with 1, 4 or 5? Built in the U.S. Walk away.", "bg": "stop", "plate": "145"},
+    {"say": "Nothing Canadian that fits? Pick one built anywhere else.", "bg": "line", "plate": "3JK"},
+    {"say": "New or used, look for the 2.", "bg": "green", "end": true}]},
+  "built-in-canada": {"title": "Built in Canada right now", "beats": [
+    {"say": "Yes, you can still buy a vehicle built in Canada.", "bg": "green", "cars": [["suv", "#b8322c", ""], ["truck", "#e8eceb", ""]]},
+    {"say": "The Toyota RAV4 Hybrid, Honda CR-V and Lexus RX.", "bg": "green", "cars": [["suv", "#b8322c", "RAV4 Hybrid"], ["suv", "#8fc3d6", "CR-V"], ["suv", "#273a4d", "Lexus RX"]]},
+    {"say": "The Honda Civic sedan and the Dodge Charger.", "bg": "green", "cars": [["sedan", "#e8eceb", "Civic sedan"], ["coupe", "#e0a01b", "Charger"]]},
+    {"say": "Chrysler's Pacifica and Grand Caravan.", "bg": "green", "cars": [["van", "#3c4f86", "Pacifica"], ["van", "#c8ced0", "Grand Caravan"]]},
+    {"say": "Chevrolet Silverado and Ford Super Duty pickups.", "bg": "green", "cars": [["truck", "#a3262a", "Silverado"], ["truck", "#1f4f8b", "Super Duty"]]},
+    {"say": "Some of these are built in the U.S. too, so check the VIN every time.", "bg": "line", "plate": "2"},
+    {"say": "Look for the 2.", "bg": "green", "end": true}]},
+  "why-it-matters": {"title": "Why it matters", "beats": [
+    {"say": "Canadians bought almost two million new vehicles in 2025.", "bg": "green", "stat": "1,958,582"},
+    {"say": "That's 109 billion dollars of buying power.", "bg": "green", "stat": "$109 billion"},
+    {"say": "Washington has put a 25 per cent tariff on cars from Canada.", "bg": "stop", "stat": "25%"},
+    {"say": "The U.S. president said he really doesn't want our cars.", "bg": "stop", "quote": "“I really don’t want cars from Canada.”", "by": "Donald Trump, April 2025"},
+    {"say": "Australia lost its last major car plant in 2017.", "bg": "road", "stat": "2017"},
+    {"say": "Here, the auto sector still supports more than 500,000 jobs.", "bg": "green", "stat": "500,000+"},
+    {"say": "Let's keep it that way. Look for the 2.", "bg": "green", "end": true}]}
+}

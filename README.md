@@ -1,0 +1,36 @@
+<img src="media/look-for-the-2.gif" alt="Animation: VINs starting with 1, 4 or 5 are built in the U.S., 2 is built in Canada" width="320">
+
+# Dominion Cars
+
+A website and media kit that encourage Canadians to buy vehicles built in Canada (the VIN starts with 2), and to avoid U.S.-built ones when there is no Canadian option.
+
+Open `index.html` in a browser. There is nothing to build or install.
+
+| Path | What it holds |
+|---|---|
+| `index.html` | VIN checker, vehicles built in Canada, what to do at the dealership |
+| `why.html` | Why origin matters, U.S. statements, tariffs and history |
+| `faq.html` | Questions and answers |
+| `media.html` | Media kit downloads and post text |
+| `js/data.js` | The vehicle list. Edit this when plants change |
+| `js/vin.js` | VIN rules. Test with `node --test` |
+| `media/` | Videos (vertical and widescreen), captions, GIF, share card, logo |
+| `docs/SOURCES.md` | The source of every claim, with caveats |
+
+## Keep it current
+
+Re-check the vehicle list each model year, and the tariff table and its dated note on `why.html` whenever trade news breaks. Update "Facts checked" in every page's footer.
+
+## Rebuild the media
+
+Edit `tools/video/scripts.json`, then:
+
+```
+pip install playwright edge-tts imageio-ffmpeg
+playwright install chromium
+python tools/video/make.py
+```
+
+The narration is a synthetic voice from Microsoft's online speech service.
+
+If the site moves from GitHub Pages to its own domain, change the `og:url` and `og:image` addresses in the four pages.
