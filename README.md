@@ -34,3 +34,7 @@ python tools/video/make.py
 The narration is a synthetic voice from Microsoft's online speech service.
 
 If the site moves from GitHub Pages to its own domain, change the `og:url` and `og:image` addresses in the four pages.
+
+## Tools used
+
+This site was created with Claude Code. Cohere North Mini Code 1.0 was also used.
