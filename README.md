@@ -1,6 +1,6 @@
 <img src="media/look-for-the-2.gif" alt="Animation: VINs starting with 1, 4 or 5 are built in the U.S., 2 is built in Canada" width="320">
 
-# Dominion Cars
+# Look for the 2
 
 A website and media kit that encourage Canadians to buy vehicles built in Canada (the VIN starts with 2), and to avoid U.S.-built ones when there is no Canadian option.
 
@@ -33,7 +33,7 @@ python tools/video/make.py
 
 The narration is a synthetic voice from Microsoft's online speech service.
 
-If the site moves from GitHub Pages to its own domain, change the `og:url` and `og:image` addresses in the four pages.
+The planned address is lookforthe2.ca. Once it is registered and points at GitHub Pages, set it as the custom domain in the repository settings and change the `og:url` and `og:image` addresses in the four pages.
 
 ## Tools used
 
