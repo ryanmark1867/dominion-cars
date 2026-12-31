@@ -75,7 +75,7 @@ def render(beats, total, size, fps, encode_args, scale=2, **opts):
 
 def video(job):
     name, shape, beats, total, audio = job
-    cars = {"look-for-the-2": ("suv", "#ffc629"), "built-in-canada": ("sedan", "#ffc629"), "why-it-matters": ("van", "#ffc629")}[name]
+    cars = {"look-for-the-2": ("rav4", "#ffc629"), "built-in-canada": ("civic", "#ffc629"), "why-it-matters": ("pacifica", "#ffc629")}[name]
     render(beats, total, SIZES[shape], FPS, ["-i", audio, "-c:v", "libx264", "-crf", 21, "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", OUT / f"{name}-{shape}.mp4"], car=cars[0], color=cars[1])
     if shape == "vertical":  # poster for the media page: the frame the first key message has settled on
         ff("-ss", beats[2]["at"] + beats[2]["len"] * .7, "-i", OUT / f"{name}-vertical.mp4", "-frames:v", 1, "-vf", "scale=720:-1", OUT / f"{name}-poster.jpg")

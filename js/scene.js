@@ -9,5 +9,5 @@
   <path d="M0 640 Q260 560 520 630 T1040 600 T1600 620 V900 H0Z" fill="#558f83"/>${trees}
   <path d="M0 704 H1600 V900 H0Z" fill="#6f8a5e"/><path d="M0 728 H1600 V900 H0Z" fill="#363e42"/><path d="M0 738 H1600" stroke="#eef2ef" stroke-width="5"/>
   <path d="M0 822 H1600" stroke="#ffc629" stroke-width="7" stroke-dasharray="78 46"/>
-  <g transform="translate(150 676) scale(.72)">${carGroup('van', '#3c4f86')}</g><g transform="translate(640 676) scale(.72)">${carGroup('suv', '#b8322c')}</g><g transform="translate(1130 676) scale(.72)">${carGroup('truck', '#e8eceb')}</g>`;
+  <g transform="translate(130 777) scale(.6)">${carGroup('pacifica', '#1d4260')}</g><g transform="translate(640 777) scale(.6)">${carGroup('rav4', '#cf202d')}</g><g transform="translate(1110 777) scale(.6)">${carGroup('silverado', '#2f7fd6')}</g>`;
 }

@@ -19,7 +19,7 @@
   const list = $('#cars');
   const draw = f => {
     const hits = CARS.filter(c => f === 'all' || c.k.split(' ').includes(f));
-    list.innerHTML = hits.map(c => `<li>${carSVG(c.t, c.c)}<h3>${c.n}</h3><p><b>${c.p}</b></p><p class="warn">${c.w}</p><div class="go"><a href="${c.m}" aria-label="${c.n}: manufacturer’s site">Manufacturer</a><a href="${c.r}" aria-label="${c.n}: news and reviews at The Car Guide">Reviews</a></div></li>`).join('');
+    list.innerHTML = hits.map(c => `<li>${carSVG(c.a, c.c)}<h3>${c.n}</h3><p><b>${c.p}</b></p><p class="warn">${c.w}</p><div class="go"><a href="${c.m}" aria-label="${c.n}: manufacturer’s site">Manufacturer</a><a href="${c.r}" aria-label="${c.n}: news and reviews at The Car Guide">Reviews</a></div></li>`).join('');
     $('#count').textContent = `${hits.length} of ${CARS.length} vehicles shown`;
   };
   document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {

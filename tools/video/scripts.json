@@ -7,11 +7,11 @@
     {"say": "Nothing Canadian that fits? Pick one built anywhere else.", "bg": "line", "plate": "3JK"},
     {"say": "New or used, look for the 2.", "bg": "green", "end": true}]},
   "built-in-canada": {"title": "Built in Canada right now", "beats": [
-    {"say": "Yes, you can still buy a vehicle built in Canada.", "bg": "green", "cars": [["suv", "#b8322c", ""], ["truck", "#e8eceb", ""]]},
-    {"say": "The Toyota RAV4 Hybrid, Honda CR-V and Lexus RX.", "bg": "green", "cars": [["suv", "#b8322c", "RAV4 Hybrid"], ["suv", "#8fc3d6", "CR-V"], ["suv", "#273a4d", "Lexus RX"]]},
-    {"say": "The Honda Civic sedan and the Dodge Charger.", "bg": "green", "cars": [["sedan", "#e8eceb", "Civic sedan"], ["coupe", "#e0a01b", "Charger"]]},
-    {"say": "Chrysler's Pacifica and Grand Caravan.", "bg": "green", "cars": [["van", "#3c4f86", "Pacifica"], ["van", "#c8ced0", "Grand Caravan"]]},
-    {"say": "Chevrolet Silverado and Ford Super Duty pickups.", "bg": "green", "cars": [["truck", "#a3262a", "Silverado"], ["truck", "#1f4f8b", "Super Duty"]]},
+    {"say": "Yes, you can still buy a vehicle built in Canada.", "bg": "green", "cars": [["rav4", "#cf202d", ""], ["silverado", "#2f7fd6", ""]]},
+    {"say": "The Toyota RAV4 Hybrid, Honda CR-V and Lexus RX.", "bg": "green", "cars": [["rav4", "#cf202d", "RAV4 Hybrid"], ["crv", "#8f978a", "CR-V"], ["rx", "#a35a42", "Lexus RX"]]},
+    {"say": "The Honda Civic sedan and the Dodge Charger.", "bg": "green", "cars": [["civic", "#c3c8ca", "Civic sedan"], ["charger", "#f08a1d", "Charger"]]},
+    {"say": "Chrysler's Pacifica and Grand Caravan.", "bg": "green", "cars": [["pacifica", "#1d4260", "Pacifica"], ["caravan", "#a01f2b", "Grand Caravan"]]},
+    {"say": "Chevrolet Silverado and Ford Super Duty pickups.", "bg": "green", "cars": [["silverado", "#2f7fd6", "Silverado"], ["superduty", "#8a807a", "Super Duty"]]},
     {"say": "Some of these are built in the U.S. too, so check the VIN every time.", "bg": "line", "plate": "2"},
     {"say": "Look for the 2.", "bg": "green", "end": true}]},
   "why-it-matters": {"title": "Why it matters", "beats": [
