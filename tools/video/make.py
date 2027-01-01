@@ -12,7 +12,6 @@ from pathlib import Path
 import edge_tts, imageio_ffmpeg
 import numpy as np
 from playwright.sync_api import sync_playwright
-from stress import stress
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "media"
@@ -33,6 +32,12 @@ def seconds(path):
     return int(h) * 3600 + int(m) * 60 + float(s)
 
 
+def quietest(x, at):
+    """The quietest spot within 50 ms of a word boundary, in samples."""
+    spots = range(max(0, int((at - .05) * 24000)), int((at + .05) * 24000), 24)
+    return min(spots, key=lambda i: np.abs(x[max(0, i - 120):i + 120]).mean())
+
+
 def narrate(name, tmp):
     """Speak each line, time each beat to it, and write one audio track plus captions."""
     beats, t, vtt, inputs, chain = [dict(b) for b in SCRIPTS[name]["beats"]], 0.0, "WEBVTT\n", [], []
@@ -40,7 +45,7 @@ def narrate(name, tmp):
 
     async def one(text, path):
         words, audio = [], b""
-        async for c in edge_tts.Communicate(text.replace("*", "").replace("VIN", "vin").replace("RAV4", "Rav 4"), VOICE, boundary="WordBoundary").stream():
+        async for c in edge_tts.Communicate(re.sub(r"[][]", "", text).replace("VIN", "vin").replace("RAV4", "Rav 4"), VOICE, boundary="WordBoundary").stream():
             if c["type"] == "audio":
                 audio += c["data"]
             elif c["type"] == "WordBoundary":
@@ -50,19 +55,24 @@ def narrate(name, tmp):
 
     async def speak(parts):
         return await asyncio.gather(*(one(p, tmp / f"{i}-{j}.mp3") for i, ps in enumerate(parts) for j, p in enumerate(ps)))
-    # "speak" in scripts.json overrides how a line is said: | is a pause, *word* is stressed.
-    parts = [[p.strip() for p in b.get("speak", b["say"]).split("|")] for b in beats]
+    # "speak" in scripts.json overrides how a line is said. " | " is a pause. " + " joins two takes with
+    # no pause, and words in [brackets] are spoken, to set the intonation, but cut out.
+    parts = [[p.strip() for p in re.split(r" [|+] ", b.get("speak", b["say"]))] for b in beats]
     timings = iter(asyncio.run(speak(parts)))
     for i, b in enumerate(beats):
-        audio = []
+        audio, joins = [], re.findall(r" ([|+]) ", b.get("speak", ""))
         for j, part in enumerate(parts[i]):
             words = next(timings)
             x = np.frombuffer(subprocess.run([FF, "-v", "error", "-i", str(tmp / f"{i}-{j}.mp3"), "-ac", "1", "-ar", "24000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
-            m = re.search(r"\*(\w+)\*", part)
-            if m:
-                x, _ = stress(x, 24000, words, [w for w, *_ in words].index(m[1]))
             loud = np.flatnonzero(np.abs(x) > .006)  # speech files start and end in silence, so trim it
-            audio += [np.zeros(int(PAUSE * 24000), np.float32)] * bool(j) + [x[max(0, loud[0] - 480):loud[-1] + 480]]
+            a, z = max(0, loud[0] - 480), loud[-1] + 480
+            if part.startswith("["):
+                a = quietest(x, words[len(part[1:part.index("]")].split())][1])
+            if part.endswith("]"):
+                z = quietest(x, words[len(part[:part.index("[")].split())][1])
+            x = x[a:z].copy()
+            x[:72] *= np.linspace(0, 1, 72); x[-72:] *= np.linspace(1, 0, 72)  # 3 ms, so no join clicks
+            audio += [np.zeros(int(PAUSE * 24000), np.float32)] * bool(j and joins[j - 1] == "|") + [x]
         with wave.open(str(tmp / f"{i}.wav"), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
             w.writeframes((np.clip(np.concatenate(audio), -1, 1) * 32767).astype("<i2").tobytes())
