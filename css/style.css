@@ -113,7 +113,9 @@ td:first-child{font-weight:700;white-space:nowrap}
 
 .faq section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 56px;padding:40px 0;border-bottom:1px solid var(--rule)}
 .faq h2{font-size:clamp(24px,2.6vw,32px)}
-.title{padding-block:clamp(40px,6vw,80px)}.title h1{font-size:clamp(38px,6vw,72px);max-width:17ch}
+/* the band that opens each section in the menu: pale, so it stands apart from the green bar above it */
+.title{background:#d3eadf;color:var(--deep);padding-block:clamp(32px,4.5vw,60px)}.title :is(h1,h2){font-size:clamp(36px,5.4vw,64px);max-width:20ch}.title .lead{color:#2c4a40;margin-bottom:0}
+#cars-h{scroll-margin-top:-18px}
 
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:40px 34px;margin-top:34px}
 .vids video{width:100%;border-radius:12px;background:var(--green)}
