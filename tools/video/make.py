@@ -45,7 +45,8 @@ def narrate(name, tmp):
 
     async def one(text, path):
         words, audio = [], b""
-        async for c in edge_tts.Communicate(re.sub(r"[][]", "", text).replace("VIN", "vin").replace("RAV4", "Rav 4"), VOICE, boundary="WordBoundary").stream():
+        rate, text = re.match(r"([+-]\d+%)? ?(.*)", text).groups()
+        async for c in edge_tts.Communicate(re.sub(r"[][]", "", text).replace("VIN", "vin").replace("RAV4", "Rav 4"), VOICE, rate=rate or "+0%", boundary="WordBoundary").stream():
             if c["type"] == "audio":
                 audio += c["data"]
             elif c["type"] == "WordBoundary":
@@ -55,24 +56,28 @@ def narrate(name, tmp):
 
     async def speak(parts):
         return await asyncio.gather(*(one(p, tmp / f"{i}-{j}.mp3") for i, ps in enumerate(parts) for j, p in enumerate(ps)))
-    # "speak" in scripts.json overrides how a line is said. " | " is a pause. " + " joins two takes with
-    # no pause, and words in [brackets] are spoken, to set the intonation, but cut out.
-    parts = [[p.strip() for p in re.split(r" [|+] ", b.get("speak", b["say"]))] for b in beats]
+    # "speak" in scripts.json overrides how a line is said. " | " is a pause (" |0.8 " sets its seconds). " + " joins
+    # two takes with only the hush a hard consonant needs (so join before one), and words in [brackets] are spoken, to set the intonation, but cut out.
+    # A take can start with a speed, such as "-10% ".
+    parts = [[p.strip() for p in re.split(r" (?:\|[\d.]*|\+) ", b.get("speak", b["say"]))] for b in beats]
     timings = iter(asyncio.run(speak(parts)))
     for i, b in enumerate(beats):
-        audio, joins = [], re.findall(r" ([|+]) ", b.get("speak", ""))
+        audio, joins = [], re.findall(r" (\|[\d.]*|\+) ", b.get("speak", ""))
         for j, part in enumerate(parts[i]):
             words = next(timings)
             x = np.frombuffer(subprocess.run([FF, "-v", "error", "-i", str(tmp / f"{i}-{j}.mp3"), "-ac", "1", "-ar", "24000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
             loud = np.flatnonzero(np.abs(x) > .006)  # speech files start and end in silence, so trim it
             a, z = max(0, loud[0] - 480), loud[-1] + 480
+            lag = loud[0] / 24000 - words[0][1]  # the reported word times run about 0.1 s early
+            part = re.sub(r"^[+-]\d+% ", "", part)
             if part.startswith("["):
-                a = quietest(x, words[len(part[1:part.index("]")].split())][1])
+                a = quietest(x, words[len(part[1:part.index("]")].split())][1] + lag)
             if part.endswith("]"):
-                z = quietest(x, words[len(part[:part.index("[")].split())][1])
+                z = quietest(x, words[len(part[:part.rindex("[")].split())][1] + lag)
             x = x[a:z].copy()
             x[:72] *= np.linspace(0, 1, 72); x[-72:] *= np.linspace(1, 0, 72)  # 3 ms, so no join clicks
-            audio += [np.zeros(int(PAUSE * 24000), np.float32)] * bool(j and joins[j - 1] == "|") + [x]
+            gap = 0 if not j else .035 if joins[j - 1] == "+" else float(joins[j - 1][1:] or PAUSE)
+            audio += [np.zeros(int(gap * 24000), np.float32), x]
         with wave.open(str(tmp / f"{i}.wav"), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
             w.writeframes((np.clip(np.concatenate(audio), -1, 1) * 32767).astype("<i2").tobytes())
@@ -116,7 +121,8 @@ def video(job):
     return f"{name}-{shape}.mp4 {total:.1f}s"
 
 
-def gif(_=None):
+def loop():
+    """The beats of the square animation, shared by the GIF and its video version."""
     # Opens on the campaign line, because some apps show only the first frame.
     beats = [dict(bg="green", end=True, text="Look for the 2"), dict(bg="stop", plate="1", text="Built in the U.S."), dict(bg="stop", plate="4", text="Built in the U.S."), dict(bg="stop", plate="5", text="Built in the U.S."),
              dict(bg="green", plate="2", text="Built in Canada")]
@@ -124,8 +130,26 @@ def gif(_=None):
     for b, n in zip(beats, (1.8, .9, .9, .9, 2.4)):
         b["at"], b["len"] = t, n
         t += n
-    render(beats, t, (540, 540), 12, ["-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", OUT / "look-for-the-2.gif"], still=True, sub="Check the first character of the VIN")
+    return beats, t
+
+
+SUB = "Check the first character of the VIN"
+
+
+def gif(_=None):
+    beats, t = loop()
+    render(beats, t, (540, 540), 12, ["-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", OUT / "look-for-the-2.gif"], still=True, sub=SUB)
     return "look-for-the-2.gif"
+
+
+def square(_=None):
+    """The GIF as a video, for apps such as Threads that refuse GIFs: four loops with a silent sound track."""
+    beats, t = loop()
+    once = OUT / "once.mp4"
+    render(beats, t, (540, 540), 30, ["-c:v", "libx264", "-crf", 16, "-pix_fmt", "yuv420p", once], still=True, sub=SUB)
+    ff("-stream_loop", 3, "-i", once, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "libx264", "-crf", 18, "-preset", "slow", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", 30, "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", OUT / "look-for-the-2-square.mp4")
+    once.unlink()
+    return "look-for-the-2-square.mp4"
 
 
 def stills(_=None):
@@ -147,9 +171,9 @@ def stills(_=None):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    want = sys.argv[1:] or [*SCRIPTS, "gif", "stills"]
+    want = sys.argv[1:] or [*SCRIPTS, "gif", "square", "stills"]
     with tempfile.TemporaryDirectory() as td, ProcessPoolExecutor(6) as pool:
-        futures = [pool.submit(f) for k, f in (("gif", gif), ("stills", stills)) if k in want]
+        futures = [pool.submit(f) for k, f in (("gif", gif), ("square", square), ("stills", stills)) if k in want]
         for name in (n for n in SCRIPTS if n in want):
             tmp = Path(td) / name
             tmp.mkdir()
