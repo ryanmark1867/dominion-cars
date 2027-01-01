@@ -90,7 +90,7 @@ def gif(_=None):
     for b, n in zip(beats, (1.8, .9, .9, .9, 2.4)):
         b["at"], b["len"] = t, n
         t += n
-    render(beats, t, (540, 540), 12, ["-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", OUT / "look-for-the-2.gif"], still=True)
+    render(beats, t, (540, 540), 12, ["-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", OUT / "look-for-the-2.gif"], still=True, sub="Check the first character of the VIN")
     return "look-for-the-2.gif"
 
 
