@@ -1,9 +1,9 @@
 {
   "look-for-the-2": {"title": "Look for the 2", "beats": [
-    {"say": "Where was this car really built? Check the VIN.", "bg": "green", "plate": "?"},
+    {"say": "Where was this car really built? Check the VIN.", "speak": "Where was this car *really* built? Check the VIN.", "bg": "green", "plate": "?"},
     {"say": "It's at the base of the windshield, on the driver's side.", "bg": "green", "windshield": true},
     {"say": "Starts with 2? Built in Canada. That's the one to buy.", "bg": "green", "plate": "2"},
-    {"say": "Starts with 1, 4 or 5? Built in the U.S. Walk away.", "bg": "stop", "plate": "145"},
+    {"say": "Starts with 1, 4 or 5? Built in the U.S. Walk away.", "speak": "Starts with 1, 4 or 5? Built in the U.S. | Walk away.", "bg": "stop", "plate": "145"},
     {"say": "Nothing Canadian that fits? Pick one built anywhere else.", "bg": "line", "plate": "3JK"},
     {"say": "New or used, look for the 2.", "bg": "green", "end": true}]},
   "built-in-canada": {"title": "Built in Canada right now", "beats": [

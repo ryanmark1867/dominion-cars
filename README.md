@@ -33,12 +33,14 @@ Every page counts visits with GoatCounter, which uses no cookies. See the number
 Edit `tools/video/scripts.json`, then:
 
 ```
-pip install playwright edge-tts imageio-ffmpeg
+pip install playwright edge-tts imageio-ffmpeg numpy
 playwright install chromium
 python tools/video/make.py
 ```
 
 The narration is a synthetic voice from Microsoft's online speech service.
+
+To change how a narration line is said without changing its caption, add `speak` to it in `tools/video/scripts.json`: `|` is a pause and `*word*` moves the emphasis to that word.
 
 The site is published by GitHub Pages at https://lookforthe2.ca. The `CNAME` file holds that address, so keep it. The DNS records are at Webnames.ca. If the address changes, update the `og:url` and `og:image` addresses in the four pages too.
 
