@@ -1,6 +1,6 @@
-<img src="media/look-for-the-2.gif" alt="Animation: VINs starting with 1, 4 or 5 are built in the U.S., 2 is built in Canada" width="320">
+# Protect Canada's Auto Industry - Look for the 2
 
-# Look for the 2
+<img src="media/look-for-the-2.gif" alt="Animation: VINs starting with 1, 4 or 5 are built in the U.S., 2 is built in Canada" width="320">
 
 A website and media kit that encourage Canadians to buy vehicles built in Canada (the VIN starts with 2), and to avoid U.S.-built ones when there is no Canadian option.
 
@@ -46,4 +46,4 @@ The site is published by GitHub Pages at https://lookforthe2.ca. The `CNAME` fil
 
 ## Tools used
 
-This site was created with Claude Code. Cohere North Mini Code 1.0 was also used.
+Cohere North Mini Code 1.0 and Claude Code were used in the creation of this site.
