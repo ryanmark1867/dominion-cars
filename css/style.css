@@ -22,10 +22,11 @@ a{color:var(--green);text-underline-offset:3px}
 /* header */
 .top{background:var(--green);color:#fff;position:sticky;top:0;z-index:5}
 .top .in{display:flex;align-items:center;gap:8px 28px;padding:10px max(5vw,18px);max-width:none;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:21px;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:28px;line-height:1;margin-right:auto}
 .brand img{width:50px;height:38px}
+.brand span{position:relative;top:3px} /* Overpass sits high in its line: this centres the letters on the crown */
 .top nav{display:flex;gap:2px 22px;flex-wrap:wrap}
-.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:9px 0;border-bottom:3px solid transparent}
+.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 0 6px;border-bottom:3px solid transparent}
 .top nav a:hover,.top nav a[aria-current]{border-color:var(--line)}
 
 /* hero */
