@@ -125,7 +125,9 @@ td:first-child{font-weight:700;white-space:nowrap}
 footer{background:var(--deep);color:#e3ece8;font-size:15.5px}footer a{color:#fff}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 60px}
 @media(max-width:1060px){.check{grid-template-columns:1fr}.hero{background:#7fbccb}.hero>svg{top:auto;height:560px}}
-@media(max-width:760px){.lanes,.split,.faq section{grid-template-columns:1fr}.top{position:static}.top nav{width:100%}
+@media(max-width:760px){.lanes,.split,.faq section{grid-template-columns:1fr}html{scroll-padding-top:108px}
+.top .in{gap:0;padding-top:8px;padding-bottom:4px}
+.top nav{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:8px}.top nav a{font-size:clamp(12px,3.6vw,16px);white-space:nowrap}
 .sign{grid-template-columns:1fr;gap:14px}.keys{gap:11px 7px}.hero>svg{height:420px}.posts div{grid-template-columns:1fr}
 table,tbody,tr,td{display:block}thead{display:none}tr{padding:14px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
