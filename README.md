@@ -21,6 +21,8 @@ Open `index.html` in a browser. There is nothing to build or install.
 
 Re-check the vehicle list each model year, and the tariff table and its dated note on `why.html` whenever trade news breaks. Update "Facts checked" in every page's footer.
 
+After changing anything in `css/` or `js/`, raise the `?v=` number on those files in all four pages. Otherwise returning visitors can get a new page with old styles for about 10 minutes.
+
 ## Rebuild the media
 
 Edit `tools/video/scripts.json`, then:
