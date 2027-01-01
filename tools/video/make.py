@@ -75,7 +75,7 @@ def render(beats, total, size, fps, encode_args, scale=2, **opts):
 
 def video(job):
     name, shape, beats, total, audio = job
-    cars = {"look-for-the-2": ("rav4", "#ffc629"), "built-in-canada": ("civic", "#ffc629"), "why-it-matters": ("pacifica", "#ffc629")}[name]
+    cars = {"look-for-the-2": ("rav4", "#eceff0"), "built-in-canada": ("civic", "#eceff0"), "why-it-matters": ("pacifica", "#eceff0")}[name]
     render(beats, total, SIZES[shape], FPS, ["-i", audio, "-c:v", "libx264", "-crf", 21, "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", OUT / f"{name}-{shape}.mp4"], car=cars[0], color=cars[1])
     if shape == "vertical":  # poster for the media page: the frame the first key message has settled on
         ff("-ss", beats[2]["at"] + beats[2]["len"] * .7, "-i", OUT / f"{name}-vertical.mp4", "-frames:v", 1, "-vf", "scale=720:-1", OUT / f"{name}-poster.jpg")
@@ -99,11 +99,13 @@ def stills(_=None):
         br = p.chromium.launch()
         pg = br.new_page(viewport={"width": 1200, "height": 630})
         pg.goto(SCENE, wait_until="networkidle")
-        pg.evaluate("b => {setup({beats:[b],still:true}); seek(1)}", {"at": 0, "len": 3, "bg": "green", "plate": "2", "text": "Look for the 2. It means built in Canada."})
+        pg.evaluate("b => {setup({beats:[b],still:true}); seek(1)}", {"at": 0, "len": 3, "bg": "green", "card": "If the VIN starts with 2, the vehicle was built in Canada."})
+        # Park two of the cars on the road.
+        pg.evaluate("() => {const d = document.querySelector('#drv'); d.style.cssText = 'display:flex;gap:150px;width:auto;left:50%;bottom:6%;transform:translateX(-50%)'; d.innerHTML = [['rav4','#cf202d'],['charger','#f08a1d'],['silverado','#2f7fd6']].map(c => carSVG(...c).replace('<svg ', '<svg style=\"width:230px\" ')).join('')}")
         pg.evaluate("document.fonts.ready")
         pg.screenshot(path=OUT / "share-card.png")
-        pg.set_viewport_size({"width": 850, "height": 1000})
-        pg.set_content(f"<body style='margin:0;background:transparent'>{(ROOT / 'img/logo.svg').read_text('utf-8').replace('<svg ', '<svg width=850 height=1000 ', 1)}")
+        pg.set_viewport_size({"width": 1160, "height": 880})
+        pg.set_content(f"<body style='margin:0;background:transparent'>{(ROOT / 'img/logo.svg').read_text('utf-8').replace('<svg ', '<svg width=1160 height=880 ', 1)}")
         pg.screenshot(path=OUT / "logo.png", omit_background=True)
         br.close()
     return "share-card.png, logo.png"

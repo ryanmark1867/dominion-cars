@@ -17,7 +17,7 @@
   "why-it-matters": {"title": "Why it matters", "beats": [
     {"say": "Canadians bought almost two million new vehicles in 2025.", "bg": "green", "stat": "1,958,582"},
     {"say": "That's 109 billion dollars of buying power.", "bg": "green", "stat": "$109 billion"},
-    {"say": "Washington has put a 25 per cent tariff on cars from Canada.", "bg": "stop", "stat": "25%"},
+    {"say": "Washington has ordered a 35 per cent tariff on Canadian cars, up from 25.", "bg": "stop", "stat": "35%"},
     {"say": "The U.S. president said he really doesn't want our cars.", "bg": "stop", "quote": "“I really don’t want cars from Canada.”", "by": "Donald Trump, April 2025"},
     {"say": "Australia lost its last major car plant in 2017.", "bg": "road", "stat": "2017"},
     {"say": "Here, the auto sector still supports more than 500,000 jobs.", "bg": "green", "stat": "500,000+"},
