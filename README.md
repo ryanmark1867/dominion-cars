@@ -33,7 +33,7 @@ python tools/video/make.py
 
 The narration is a synthetic voice from Microsoft's online speech service.
 
-The planned address is lookforthe2.ca. Once it is registered and points at GitHub Pages, set it as the custom domain in the repository settings and change the `og:url` and `og:image` addresses in the four pages.
+The site is published by GitHub Pages at https://lookforthe2.ca. The `CNAME` file holds that address, so keep it. The DNS records are at Webnames.ca. If the address changes, update the `og:url` and `og:image` addresses in the four pages too.
 
 ## Tools used
 
