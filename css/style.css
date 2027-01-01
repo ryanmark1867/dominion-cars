@@ -46,13 +46,10 @@ a{color:var(--green);text-underline-offset:3px}
 .vin b{position:relative;background:var(--line);color:var(--ink);font-size:1.75em;padding:.16em .2em .08em;border-radius:5px}
 .vin b::after{content:"";position:absolute;left:50%;top:100%;height:30px;border-left:3px solid var(--line)}
 .check figcaption{margin-top:12px;background:#fff;border-left:6px solid var(--line);border-radius:4px 8px 8px 4px;padding:10px 14px;font-size:15.5px;line-height:1.45}
-.keys{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
-.keys button{grid-column:span 2;padding:8px 2px 7px;font-size:14px;line-height:1.15;border:2px solid transparent;text-align:center}
-.keys b{display:block;font:700 30px/1.1 "Overpass Mono",Consolas,monospace}
-.keys .ca{grid-column:span 4}
-.keys .us{background:var(--stop)}.keys .us:hover{background:#9f1723}
-.keys .other{background:var(--line);color:var(--ink)}.keys .other:hover{background:#eab212}
-.keys [aria-pressed=true]{border-color:#fff;outline:4px solid var(--ink);outline-offset:0}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(44px,58px));gap:8px}
+.keys button{padding:8px 0;font-size:18px;background:#fff;color:var(--ink);border:2px solid #7b8987}
+.keys button:hover{border-color:var(--green)}
+.keys [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .else{display:flex;align-items:center;gap:12px;margin-top:14px}
 .else label{font-weight:700;font-size:16px}
 .plate input{width:58px;height:52px;text-align:center;font:700 28px/1 "Overpass Mono",Consolas,monospace;padding:4px 0 0;border:2px solid #59676a;border-radius:8px;background:#fff;color:var(--ink);text-transform:uppercase}
@@ -129,7 +126,6 @@ footer{background:var(--deep);color:#e3ece8;font-size:15.5px}footer a{color:#fff
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 60px}
 @media(max-width:1060px){.check{grid-template-columns:1fr}.hero{background:#7fbccb}.hero>svg{top:auto;height:560px}}
 @media(max-width:760px){.lanes,.split,.faq section{grid-template-columns:1fr}.top{position:static}.top nav{width:100%}
-.sign{grid-template-columns:1fr;gap:14px}.keys .ca{grid-column:1/-1}.keys .us{grid-column:span 3}.keys .other{grid-column:span 4}
-.hero>svg{height:420px}.posts div{grid-template-columns:1fr}
+.sign{grid-template-columns:1fr;gap:14px}.keys{gap:7px}.hero>svg{height:420px}.posts div{grid-template-columns:1fr}
 table,tbody,tr,td{display:block}thead{display:none}tr{padding:14px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
