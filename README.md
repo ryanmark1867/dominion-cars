@@ -24,6 +24,10 @@ Re-check the vehicle list each model year, and the tariff table and its dated no
 
 After changing anything in `css/` or `js/`, raise the `?v=` number on those files in all four pages. Otherwise returning visitors can get a new page with old styles for about 10 minutes.
 
+## Traffic
+
+Every page counts visits with GoatCounter, which uses no cookies. See the numbers at https://lookforthe2.goatcounter.com. A new page needs the same snippet before `</body>`.
+
 ## Rebuild the media
 
 Edit `tools/video/scripts.json`, then:
