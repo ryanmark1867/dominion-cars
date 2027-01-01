@@ -14,6 +14,7 @@ Open `index.html` in a browser. There is nothing to build or install.
 | `media.html` | Media kit downloads and post text |
 | `js/data.js` | The vehicle list. Edit this when plants change |
 | `js/vin.js` | VIN rules. Test with `node --test` |
+| `js/feedback.js` | The Feedback form. Posts to a small Cloudflare relay that files anonymous GitHub issues: see [tools/feedback-relay](tools/feedback-relay/README.md) |
 | `media/` | Videos (vertical and widescreen), captions, GIF, share card, logo |
 | `docs/SOURCES.md` | The source of every claim, with caveats |
 

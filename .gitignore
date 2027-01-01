@@ -1,2 +1,4 @@
 __pycache__/
 .claude/
+.wrangler/
+node_modules/
