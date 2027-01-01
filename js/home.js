@@ -3,17 +3,23 @@
   const say = (cls, head, text) => { box.className = cls; box.replaceChildren(Object.assign(document.createElement('b'), {textContent: head}), Object.assign(document.createElement('p'), {textContent: text})); };
   const show = () => {
     const r = readVin(vin.value);
-    const typo = r.typo ? ' One character looks mistyped, because the VIN’s built-in check does not add up. Compare it with the car.' : '';
-    if (r.kind === 'empty') say('', 'Enter a VIN, or just its first character', 'The answer appears here. Your VIN stays in your browser.');
-    else if (r.kind === 'bad') say('', 'That is not a complete, valid VIN', r.why);
-    else if (r.kind === 'more') say('', 'Add the second character', `Several countries share VINs that start with ${r.first}.`);
-    else if (r.kind === 'unknown') say('', 'We don’t recognize that code', 'Ask the seller which plant built the vehicle.');
-    else if (r.kind === 'ca') say('ca', 'Built in Canada', 'This is the one to buy.' + typo);
-    else if (r.kind === 'us') say('us', 'Built in the United States', 'Walk away. Ask for one with a VIN that starts with 2, or one built outside the U.S.' + typo);
+    document.querySelectorAll('[data-vin]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vin === vin.value));
+    if (r.kind === 'empty') say('', 'Pick or type the first character', 'The answer appears here.');
+    else if (r.kind === 'bad') say('', 'VINs don’t use that character', 'They never use I, O or Q. Look again: it may be a 1 or a 0.');
+    else if (r.kind === 'unknown') say('', 'We don’t recognize that code', 'It isn’t a U.S. code, but ask the seller which plant built the vehicle.');
+    else if (r.kind === 'ca') say('ca', 'Built in Canada', 'This is the one to buy.');
+    else if (r.kind === 'us') say('us', 'Built in the United States', 'Walk away. Ask for one with a VIN that starts with 2, or one built outside the U.S.');
     else say('other', `Points to ${r.country}, not the U.S.`, 'A fair choice if no Canadian-built vehicle meets your needs. On overseas brands the code can name the automaker’s home country, so ask which plant built it.');
   };
-  vin.addEventListener('input', show);
-  document.querySelectorAll('[data-vin]').forEach(b => b.addEventListener('click', () => { vin.value = b.dataset.vin; show(); }));
+  const reveal = () => box.scrollIntoView({block: 'nearest'});
+  // The box holds one character: a pasted VIN keeps its first, and typing again replaces what is there.
+  vin.addEventListener('input', e => {
+    const v = vin.value.toUpperCase().replace(/[\s-]/g, '');
+    vin.value = (e.inputType === 'insertText' || e.inputType === 'insertCompositionText') ? v.slice(-1) : v.slice(0, 1);
+    show(); reveal();
+  });
+  vin.addEventListener('focus', () => vin.select());
+  document.querySelectorAll('[data-vin]').forEach(b => b.addEventListener('click', () => { vin.value = b.dataset.vin; show(); reveal(); }));
   show();
 
   const list = $('#cars');
