@@ -94,12 +94,12 @@ def narrate(name, tmp):
     return beats, t
 
 
-def render(beats, total, size, fps, encode_args, scale=2, **opts):
+def render(beats, total, size, fps, encode_args, scale=2, scene="scene.html", **opts):
     """Step the scene frame by frame and pipe the pictures to ffmpeg."""
     with sync_playwright() as p:
         br = p.chromium.launch()
         pg = br.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=scale)
-        pg.goto(SCENE, wait_until="networkidle")
+        pg.goto((ROOT / "tools/video" / scene).as_uri(), wait_until="networkidle")
         pg.evaluate("async d => {await Promise.all(['800 40px Overpass','700 40px \"Overpass Mono\"'].map(f=>document.fonts.load(f))); setup(d)}", {"beats": beats, **opts})
         assert pg.evaluate("document.fonts.check('800 40px Overpass')"), "Overpass did not load"
         enc = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(fps), "-i", "-", *map(str, encode_args)], stdin=subprocess.PIPE)
@@ -136,20 +136,31 @@ def loop():
 SUB = "Check the first character of the VIN"
 
 
-def gif(_=None):
-    beats, t = loop()
-    render(beats, t, (540, 540), 12, ["-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", OUT / "look-for-the-2.gif"], still=True, sub=SUB)
-    return "look-for-the-2.gif"
+def silent(name):
+    """Beats, length and scene settings of a silent square animation."""
+    if name == "look-for-the-2":
+        return *loop(), dict(still=True, sub=SUB)
+    order, t, beats = {"stop-sign": [("1", 1.7), ("4", 1.3), ("5", 1.3), ("2", 2.6)], "canada-map": [("2", 2.6), ("1", 1.3), ("4", 1.3), ("5", 1.5)]}[name], 1.6, [dict(at=0, len=1.6, end=True)]
+    for d, n in order:
+        beats.append(dict(at=t, len=n, d=d))
+        t += n
+    return beats, t, dict(scene="signs.html", look={"stop-sign": "signs", "canada-map": "map"}[name])
 
 
-def square(_=None):
+def gif(name="look-for-the-2"):
+    beats, t, opts = silent(name)
+    render(beats, t, (540, 540), 12, ["-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", OUT / f"{name}.gif"], **opts)
+    return f"{name}.gif"
+
+
+def square(name="look-for-the-2"):
     """The GIF as a video, for apps such as Threads that refuse GIFs: four loops with a silent sound track."""
-    beats, t = loop()
-    once = OUT / "once.mp4"
-    render(beats, t, (540, 540), 30, ["-c:v", "libx264", "-crf", 16, "-pix_fmt", "yuv420p", once], still=True, sub=SUB)
-    ff("-stream_loop", 3, "-i", once, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "libx264", "-crf", 18, "-preset", "slow", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", 30, "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", OUT / "look-for-the-2-square.mp4")
+    beats, t, opts = silent(name)
+    once = OUT / f"{name}-once.mp4"
+    render(beats, t, (540, 540), 30, ["-c:v", "libx264", "-crf", 16, "-pix_fmt", "yuv420p", once], **opts)
+    ff("-stream_loop", 3, "-i", once, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "libx264", "-crf", 18, "-preset", "slow", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", 30, "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", OUT / f"{name}-square.mp4")
     once.unlink()
-    return "look-for-the-2-square.mp4"
+    return f"{name}-square.mp4"
 
 
 def stills(_=None):
@@ -171,9 +182,10 @@ def stills(_=None):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    want = sys.argv[1:] or [*SCRIPTS, "gif", "square", "stills"]
+    want = sys.argv[1:] or [*SCRIPTS, "gif", "square", "stop-sign", "canada-map", "stills"]
     with tempfile.TemporaryDirectory() as td, ProcessPoolExecutor(6) as pool:
         futures = [pool.submit(f) for k, f in (("gif", gif), ("square", square), ("stills", stills)) if k in want]
+        futures += [pool.submit(f, k) for k in ("stop-sign", "canada-map") if k in want for f in (gif, square)]
         for name in (n for n in SCRIPTS if n in want):
             tmp = Path(td) / name
             tmp.mkdir()

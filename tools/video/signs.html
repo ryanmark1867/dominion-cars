@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Overpass+Mono:wght@700&display=block">
+<style>body{margin:0;overflow:hidden}svg{display:block;width:100vw;height:100vh}text{font-family:Overpass,Arial,sans-serif;font-weight:800;text-anchor:middle}.vin{font-family:"Overpass Mono",monospace;font-weight:700}</style>
+</head><body><svg id="s" viewBox="0 0 1080 1080"></svg>
+<script src="canada.js"></script><script>
+// The silent square animations: "signs" (a no sign, then a checkmark) and "map" (the same test over a map of Canada).
+const GREEN='#006747',RED='#c3202f',INK='#17201d',clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>1-(1-clamp(x))**3;
+let beats,look;
+const text=(y,size,fill,s,x=540)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}">${s}</text>`;
+const at=(x,y,s,body,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${body}</g>`;
+const logo=(x,y,w)=>`<image href="../../img/logo.svg" x="${x-w/2}" y="${y}" width="${w}" height="${w*.76}"/>`;
+const mark=fill=>logo(390,969,84)+`<text x="446" y="1019" font-size="42" fill="${fill}" style="text-anchor:start">Look for the 2</text>`;
+// A strip of VIN plate centred on 0,0: 560 wide, with the first character large.
+const plate=(d,color)=>`<defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#f6f8f8"/><stop offset="1" stop-color="#c3cbcc"/></linearGradient></defs><rect x="-276" y="-88" width="560" height="190" rx="24" fill="#000" opacity=".22"/><rect x="-280" y="-95" width="560" height="190" rx="24" fill="url(#m)" stroke="#8b9698" stroke-width="3"/><text class="vin" x="-190" y="66" font-size="190" fill="${color}">${d}</text><text class="vin" x="82" y="25" font-size="60" fill="#7f898b">HGFE2F5••</text>`;
+const no=`<circle r="290" fill="none" stroke="#fff" stroke-width="78"/><path d="M-205-205L205 205" stroke="#fff" stroke-width="78"/><circle r="290" fill="none" stroke="${RED}" stroke-width="58"/><path d="M-205-205L205 205" stroke="${RED}" stroke-width="58"/>`;
+const tick=(r,p)=>`<circle r="${r}" fill="#00a36c" stroke="#fff" stroke-width="${r*.1}"/><path d="M${-r*.48} ${r*.04}L${-r*.13} ${r*.4}L${r*.5} ${-r*.36}" fill="none" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="${1-p}"/>`;
+const cross=(r,p)=>`<circle r="${r}" fill="${RED}" stroke="#fff" stroke-width="${r*.1}"/>`+[['-','-','',''],['','-','-','']].map(([a,b,c,e],i)=>`<path d="M${a}${r*.4} ${b}${r*.4}L${c}${r*.4} ${e}${r*.4}" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="${1-clamp(p*2-i)}" opacity="${p*2>i?1:0}"/>`).join('');
+const stamp=(p,from)=>from+(1-from)*ease(p/.22);
+function signs(b,p){
+  if(b.end)return `<rect width="1080" height="1080" fill="${GREEN}"/>`+logo(540,190,560)+text(800,112,'#fff','Look for the 2')+text(900,62,'#ffc629','lookforthe2.ca');
+  const us=b.d!=='2',q=p-.4,head=us?INK:'#fff';
+  return `<rect width="1080" height="1080" fill="${us?'#eef2f0':GREEN}"/>`+text(108,52,head,'Check the first character of the VIN')
+    +at(540,472,us?.82:1.15,plate(b.d,us?RED:GREEN))
+    +(q<0?'':us?at(540,472,stamp(q,1.7),no,clamp(q/.12)):at(820,345,stamp(q,1.6),tick(125,ease((q-.12)/.4)),clamp(q/.12)))
+    +text(900,96,us?RED:'#fff',us?'Built in the U.S.':'Built in Canada')+mark(head);
+}
+function map(b,p){
+  const us=!b.end&&b.d!=='2',q=p-.4,land=us?'#9db3ab':GREEN;
+  return `<rect width="1080" height="1080" fill="#dcebef"/><path d="${CANADA}" transform="translate(120 112) scale(.84)" fill="${land}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`
+    +(b.end?text(930,96,GREEN,'Look for the 2')+text(1014,56,INK,'lookforthe2.ca')
+    :text(84,52,INK,'Check the first character of the VIN')+at(540,610,1,plate(b.d,us?RED:GREEN))
+      +(q<0?'':at(805,505,stamp(q,1.6),(us?cross:tick)(105,ease((q-.12)/.4)),clamp(q/.12)))
+      +text(930,96,us?RED:GREEN,us?'Built in the U.S.':'Built in Canada')+mark(INK));
+}
+function setup(d){beats=d.beats;look={signs,map}[d.look]}
+function seek(t){
+  let i=beats.length-1;while(i>0&&t<beats[i].at)i--;
+  document.getElementById('s').innerHTML=look(beats[i],t-beats[i].at);
+}
+</script></body></html>
