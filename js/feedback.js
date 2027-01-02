@@ -1,4 +1,4 @@
-/* Feedback link and dialog. Submit posts to a small relay (tools/feedback-relay), which files an
+/* Feedback buttons (every [data-fb] link) and dialog. Submit posts to a small relay (tools/feedback-relay), which files an
    anonymous GitHub issue. The relay holds the GitHub token; nothing in this file is secret. */
 (function () {
   'use strict';
@@ -61,5 +61,5 @@
 
   dlg.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
   dlg.setAttribute('aria-labelledby', 'fb-h');
-  document.getElementById('fbb').onclick = e => { e.preventDefault(); form(); };
+  document.querySelectorAll('[data-fb]').forEach(a => { a.setAttribute('role', 'button'); a.onclick = e => { e.preventDefault(); form(); }; a.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); form(); } }; });
 })();
