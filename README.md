@@ -4,6 +4,8 @@
 
 A website and media kit that encourage Canadians to buy vehicles built in Canada (the VIN starts with 2), and to avoid U.S.-built ones when there is no Canadian option.
 
+Watch the videos: [Look for the 2 playlist](https://www.youtube.com/watch?v=7AjVALEOuBA&list=PLcYcPc65qVL8)
+
 Open `index.html` in a browser. There is nothing to build or install.
 
 | Path | What it holds |
